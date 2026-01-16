@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{skeleton :: page('Home')}">
+<body>
+
+<ol th:fragment="breadcrumb" class="breadcrumb">
+    <li class="breadcrumb-item" aria-current="page"><i class="bi bi-house-fill"></i></li>
+    <li class="breadcrumb-item" aria-current="page">Dateset</li>
+    <li class="breadcrumb-item" aria-current="page"><a th:href="@{/templates/setting/postal}">Postcode</a></li>
+    <li class="breadcrumb-item active" aria-current="page" th:text="${code}"></li>
+</ol>
+
+<div th:remove="tag" th:fragment="content">
+
+    <h1>Details van postcode</h1>
+    <hr/>
+
+    <div class="row mb-3">
+        <label for="postal_code" class="col-12 col-md-2 col-form-label">
+            Postcode:
+        </label>
+        <div class="col-12 col-md-10">
+            <input id="postal_code"
+                   type="text"
+                   class="form-control"
+                   th:value="${postal.code}"
+                   disabled>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label for="house_number_min" class="col-12 col-md-2 col-form-label">
+            Huisnummer min:
+        </label>
+        <div class="col-12 col-md-10">
+            <input id="house_number_min"
+                   type="text"
+                   class="form-control"
+                   th:value="${postal.houseNumberMin}"
+                   disabled>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label for="house_number_max" class="col-12 col-md-2 col-form-label">
+            Huisnummer max:
+        </label>
+        <div class="col-12 col-md-10">
+            <input id="house_number_max"
+                   type="text"
+                   class="form-control"
+                   th:value="${postal.houseNumberMax}"
+                   disabled>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label for="street" class="col-12 col-md-2 col-form-label">
+            Straat:
+        </label>
+        <div class="col-12 col-md-10">
+            <input id="street"
+                   type="text"
+                   class="form-control"
+                   th:value="${postal.street}"
+                   disabled>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label for="neighbourhood" class="col-12 col-md-2 col-form-label">
+            Buurt:
+        </label>
+        <div class="col-12 col-md-10">
+            <input id="neighbourhood"
+                   type="text"
+                   class="form-control"
+                   th:value="${postal.neighbourhood}"
+                   disabled>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label for="district" class="col-12 col-md-2 col-form-label">
+            Wijk:
+        </label>
+        <div class="col-12 col-md-10">
+            <input id="district"
+                   type="text"
+                   class="form-control"
+                   th:value="${postal.district}"
+                   disabled>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label for="city" class="col-12 col-md-2 col-form-label">
+            Stad:
+        </label>
+        <div class="col-12 col-md-10">
+            <input id="city"
+                   type="text"
+                   class="form-control"
+                   th:value="${postal.city}"
+                   disabled>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label for="municipality" class="col-12 col-md-2 col-form-label">
+            Gemeente:
+        </label>
+        <div class="col-12 col-md-10">
+            <input id="municipality"
+                   type="text"
+                   class="form-control"
+                   th:value="${postal.municipality}"
+                   disabled>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label for="province" class="col-12 col-md-2 col-form-label">
+            Provincie:
+        </label>
+        <div class="col-12 col-md-10">
+            <input id="province"
+                   type="text"
+                   class="form-control"
+                   th:value="${postal.province}"
+                   disabled>
+        </div>
+    </div>
+
+    <hr/>
+
+    <div class="row mb-3">
+        <label for="url" class="col-12 col-md-2 col-form-label">
+            Website:
+        </label>
+        <div class="col-12 col-md-10 d-flex align-items-center">
+            <a id="url"
+               th:href="${postal.url}"
+               th:text="${postal.url}"
+               target="_blank"
+               rel="noopener noreferrer">
+            </a>
+        </div>
+    </div>
+
+</div>
+
+<div th:remove="tag" th:fragment="scripts">
+</div>
+
+</body>
+</html>

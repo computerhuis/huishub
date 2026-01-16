@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{skeleton :: page('Werkplaats')}">
+<body>
+
+<ol th:fragment="breadcrumb" class="breadcrumb">
+    <li class="breadcrumb-item" aria-current="page"><i class="bi bi-house-fill"></i></li>
+    <li class="breadcrumb-item active" aria-current="page">Werkplaats</li>
+</ol>
+
+<div th:remove="tag" th:fragment="content">
+
+    <div class="row mb-2">
+        <div class="col-11">
+            <h1>Ticket in behandeling</h1>
+            Klik op de ticket die je wilt inzien of maak een andere keuze
+        </div>
+        <div class="col-1 d-flex  align-items-end justify-content-end">
+            <a href="#" class="btn btn-outline-secondary">
+                <i class="bi bi-plus-lg"></i>
+            </a>
+        </div>
+    </div>
+
+    <table id="ticketOverviewList" class="table table-hover">
+        <thead>
+        <tr>
+            <th>Ticket</th>
+            <th>Apparaat</th>
+            <th>Datum inname</th>
+            <th>Type</th>
+            <th>Behandelaar</th>
+            <th>Status</th>
+            <th>Inname</th>
+            <th>Categorie</th>
+            <th>Taak</th>
+            <th>Logs</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="ticket, rowStat : ${tickets}">
+            <td>
+                <a th:href="@{'/dataset/ticket/'+${ticket.id}}"
+                   th:text="${ticket.id}">
+                </a>
+            </td>
+            <td>
+                <a th:href="@{'/dataset/equipment/'+${ticket.equipmentId}}" th:text="${ticket.equipmentId}"></a>
+            </td>
+            <td th:text="${ticket.registered != null ? #temporals.format(ticket.registered, 'dd-MM-yyyy') : ''}"></td>
+            <td th:text="${ticket.ticketType?.label}"></td>
+            <td th:text="${ticket.fullname}"></td>
+            <td>
+                <span class="badge"
+                      th:classappend="' text-bg-' + ${ticket.status?.severity}"
+                      th:text="${ticket.status?.label}">
+                </span>
+            </td>
+            <td th:text="${ticket.registered != null ? #temporals.format(ticket.registered, 'dd-MM-yyyy') : ''}"></td>
+            <td th:text="${ticket.category?.label}"></td>
+            <td th:text="${ticket.subject}"></td>
+            <td>
+                <button type="button"
+                        class="btn btn-primary"
+                        data-bs-toggle="modal"
+                        th:data-bs-target="'#logModal'+${ticket.id}"
+                        th:data-title="'Log voor ticket: '+ ${ticket.id}"
+                        th:data-body="${ticket.id}">
+                    <i class="bi bi-file-text"></i>
+                </button>
+                <div class="modal fade" th:id="'logModal'+${ticket.id}" tabindex="-1">
+                    <div class="modal-dialog modal-xl">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="infoModalTitle"></h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body" id="infoModalBody">
+                                <div th:remove="tag" th:each="log, rowStat : ${ticket.logs}">
+                                    <h2 th:text="${log.date} + ' - ' + ${log.fullname}"></h2>
+                                    <p th:utext="${log.log}"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div th:remove="tag" th:fragment="scripts">
+</div>
+
+</body>
+</html>

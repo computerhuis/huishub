@@ -5,3 +5,21 @@ Thumbs.db
 # IntelliJ
 *.iml
 .idea/
+
+# Maven
+target/
+release.properties
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+*.class
+*.info
+tree.txt
+analyze.txt
+
+# Project
+.env
+.env.*
+/config/
+*.tar
+*.log
+

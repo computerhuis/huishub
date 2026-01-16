@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="nl">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+
+    <link rel="icon" type="image/png" th:href="@{/favicon.ico}"/>
+
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}"/>
+    <link rel="stylesheet" th:href="@{/css/bootstrap-icons.min.css}"/>
+    <link rel="stylesheet" th:href="@{/css/computerhuis.css}"/>
+
+    <title>Login | Werkgroep Computerhuis Oost</title>
+</head>
+<body class="bg-light">
+<div class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="card p-4 shadow w-50">
+        <h3 class="text-center mb-4"></h3>
+
+        <form th:action="@{/login}" method="post">
+
+            <div class="text-center mb-5">
+                <img th:src="@{/images/logo-ct.png}" height="50" alt="Logo">
+
+                <div class="text-dark fs-3 fw-medium mb-3">
+                    Welkom bij Database Computerhuis Oost
+                </div>
+
+                <span class="text-muted fw-medium lh-base">
+                Login om verder te gaan
+            </span>
+            </div>
+
+            <div th:if="${param.error}" class="alert alert-danger mb-3">
+                Ongeldige gebruikersnaam of wachtwoord
+            </div>
+
+            <div class="mb-4">
+                <label for="username" class="form-label fw-medium text-dark">
+                    Vrijwilliger
+                </label>
+
+                <select id="username"
+                        name="username"
+                        class="form-select"
+                        required>
+                    <option value="" disabled selected></option>
+
+                    <option th:each="volunteer : ${volunteers}"
+                            th:value="${volunteer.id}"
+                            th:text="${volunteer.fullname}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="mb-4">
+                <label for="password" class="form-label fw-medium text-dark">
+                    Wachtwoord
+                </label>
+
+                <input id="password"
+                       name="password"
+                       type="password"
+                       class="form-control"
+                       required>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+                <i class="bi bi-box-arrow-in-right me-1"></i>
+                Login
+            </button>
+
+        </form>
+    </div>
+</div>
+</div>
+
+<script th:src="@{/javascript/bootstrap.bundle.min.js}"></script>
+<script th:src="@{/javascript/bootstrap-initialization.js}"></script>
+</body>
+</html>

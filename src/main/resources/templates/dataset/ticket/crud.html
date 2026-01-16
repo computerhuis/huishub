@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{skeleton :: page('Home')}">
+<body>
+
+<ol th:fragment="breadcrumb" class="breadcrumb">
+    <li class="breadcrumb-item active" aria-current="page"><i class="bi bi-house-fill"></i></li>
+</ol>
+
+<div th:remove="tag" th:fragment="content">
+
+    <h1>Ticket gegevens</h1>
+    <hr/>
+
+    <div class="row mb-3">
+        <label class="col-md-2 col-form-label">Apparatuur:</label>
+        <label class="col-md-2 col-form-label">Identificatie nummer:</label>
+
+        <div class="col-md-8">
+            <a th:href="@{'/dataset/equipment/'+${equipment.id}}"
+               th:text="${equipment.id}">
+            </a>
+        </div>
+    </div>
+
+
+    <div class="row mb-3">
+        <label class="col-md-2 col-form-label"></label>
+        <label class="col-md-2 col-form-label">Categorie:</label>
+
+        <div class="col-md-8">
+            <input class="form-control"
+                   disabled
+                   th:value="${equipment.category?.label}">
+        </div>
+    </div>
+
+
+    <div class="row mb-3">
+        <label class="col-md-2 col-form-label"></label>
+        <label class="col-md-2 col-form-label">Fabrikant:</label>
+
+        <div class="col-md-8">
+            <input class="form-control"
+                   disabled
+                   th:value="${equipment.manufacturer}">
+        </div>
+    </div>
+
+
+    <div class="row mb-3">
+        <label class="col-md-2 col-form-label"></label>
+        <label class="col-md-2 col-form-label">Model:</label>
+
+        <div class="col-md-8">
+            <input class="form-control"
+                   disabled
+                   th:value="${equipment.model}">
+        </div>
+    </div>
+
+
+    <div class="row mb-3">
+        <label class="col-md-2 col-form-label"></label>
+        <label class="col-md-2 col-form-label">Status:</label>
+
+        <div class="col-md-8">
+            <input class="form-control"
+                   disabled
+                   th:value="${equipment.status?.label}">
+        </div>
+    </div>
+
+
+    <hr/>
+
+
+    <div class="row mb-3">
+        <label class="col-md-2 col-form-label">Identificatie nummer:</label>
+
+        <div class="col-md-10">
+            <input class="form-control"
+                   disabled
+                   th:value="${ticket.id}">
+        </div>
+    </div>
+
+
+    <div class="row mb-3">
+        <label class="col-md-2 col-form-label">Inschrijf datum:</label>
+
+        <div class="col-md-10">
+            <input class="form-control"
+                   disabled
+                   th:value="${#temporals.format(ticket.registered,'dd-MM-yyyy')}">
+        </div>
+    </div>
+
+
+    <div class="row mb-3">
+        <label class="col-md-2 col-form-label">Type:</label>
+
+        <div class="col-md-10">
+            <select class="form-select"
+                    th:field="${ticket.ticketType}">
+
+                <option value="" disabled selected></option>
+                <option th:each="type : ${T(org.codeberg.computerhuis.portaal.cdm.enumeration.TicketType).values()}"
+                        th:value="${type}"
+                        th:text="${type.label}">
+                </option>
+
+            </select>
+        </div>
+    </div>
+
+
+    <div class="row mb-3">
+        <label class="col-md-2 col-form-label">Onderwerp:</label>
+
+        <div class="col-md-10">
+            <input class="form-control"
+                   th:field="${ticket.subject}">
+        </div>
+    </div>
+
+
+    <div class="row mb-3">
+        <label class="col-md-2 col-form-label">Omschrijving:</label>
+
+        <div class="col-md-10">
+        <textarea class="form-control"
+                  rows="6"
+                  th:field="${ticket.description}">
+        </textarea>
+        </div>
+    </div>
+
+
+    <div class="row mb-3">
+        <label class="col-md-2 col-form-label">
+            Uitgeschreven datum:
+        </label>
+
+        <div class="col-md-10">
+            <input type="date"
+                   class="form-control"
+                   th:field="${ticket.unregistered}">
+        </div>
+    </div>
+
+
+    <hr>
+
+    <div class="row mb-4">
+        <label class="col-md-2 col-form-label">Details</label>
+
+        <div class="col-md-10">
+
+            <table class="table table-striped table-bordered align-middle">
+                <thead>
+                <tr>
+                    <th>Naam</th>
+                    <th>Waarde</th>
+                    <th style="width:80px"></th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="entry : ${ticket.details}">
+                    <form method="post"
+                          th:action="@{/tickets/{id}/details/{key}(id=${ticket.id},key=${entry.key})}">
+
+                        <td th:text="${entry.key}"></td>
+
+                        <td>
+                            <input type="text"
+                                   class="form-control"
+                                   name="value"
+                                   th:value="${entry.value}">
+                        </td>
+
+                        <td class="text-nowrap">
+
+                            <button type="submit"
+                                    class="btn btn-primary btn-sm me-1">
+                                <i class="bi bi-check"></i>
+                            </button>
+
+                            <button type="submit"
+                                    class="btn btn-outline-danger btn-sm"
+                                    th:formaction="@{/tickets/{id}/details/{key}/delete(id=${ticket.id},key=${entry.key})}">
+                                <i class="bi bi-trash"></i>
+                            </button>
+
+                        </td>
+
+                    </form>
+                </tr>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="row mb-4">
+
+        <label class="col-md-2 col-form-label">
+            Logs
+        </label>
+
+        <div class="col-md-10">
+
+            <table class="table table-striped table-hover">
+                <thead>
+                <tr>
+                    <th>Datum</th>
+                    <th>Door</th>
+                    <th>Log</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="ticketLog : ${ticket.logs}">
+
+                    <td th:text="${#temporals.format(ticketLog.date,'dd-MM-yyyy')}"></td>
+
+                    <td>
+                        <a th:href="@{/dataset/person/crud(id=${ticketLog.volunteerId})}"
+                           th:text="${ticketLog.fullname}">
+                        </a>
+                    </td>
+
+                    <td th:utext="${ticketLog.log}"></td>
+
+                </tr>
+
+                </tbody>
+            </table>
+
+            <button class="btn btn-primary"
+                    data-bs-toggle="modal"
+                    data-bs-target="#newLogModal">
+                Voeg log toe
+            </button>
+
+        </div>
+    </div>
+
+    <!-- Modal -->
+
+    <div class="modal fade"
+         id="newLogModal"
+         tabindex="-1">
+
+        <div class="modal-dialog modal-xl">
+
+            <div class="modal-content">
+
+                <form method="post"
+                      th:action="@{/tickets/{id}/logs(id=${ticket.id})}">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title">Nieuwe log</h5>
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal">
+                        </button>
+                    </div>
+
+                    <div class="modal-body">
+
+                    <textarea class="form-control"
+                              rows="15"
+                              name="newLog"></textarea>
+
+                        <!--
+                        Indien je TinyMCE/Quill gebruikt:
+                        <textarea id="editor" name="newLog"></textarea>
+                        -->
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button type="button"
+                                class="btn btn-secondary"
+                                data-bs-dismiss="modal">
+                            Annuleren
+                        </button>
+
+                        <button type="submit"
+                                class="btn btn-primary">
+                            Opslaan
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <div class="row mt-5">
+
+        <div class="col-md-2 offset-md-2">
+
+            <a th:href="@{/tickets}"
+               class="btn btn-outline-secondary w-100">
+                Annuleren
+            </a>
+
+        </div>
+
+        <div class="col-md-6"></div>
+
+        <div class="col-md-2">
+
+            <form method="post"
+                  th:action="@{/tickets/save}">
+
+                <button type="submit"
+                        class="btn btn-primary w-100">
+                    Opslaan
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div th:remove="tag" th:fragment="scripts">
+</div>
+
+</body>
+</html>

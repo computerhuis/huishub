@@ -1,0 +1,5 @@
+# Ignore all environment variables for JetBrains AI
+/config/
+/target/
+.env
+.env.*
