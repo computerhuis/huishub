@@ -11,7 +11,7 @@
     </parent>
 
     <groupId>org.codeberg.computerhuis</groupId>
-    <artifactId>portaal</artifactId>
+    <artifactId>huishub</artifactId>
     <version>1.0.0-SNAPSHOT</version>
 
     <organization>
@@ -21,8 +21,8 @@
     <inceptionYear>2020</inceptionYear>
 
     <scm>
-        <connection>scm:git:ssh://git@codeberg.org/computerhuis/portaal.git</connection>
-        <url>https://codeberg.org/computerhuis/portaal</url>
+        <connection>scm:git:ssh://git@codeberg.org/computerhuis/huishub.git</connection>
+        <url>https://codeberg.org/computerhuis/huishub</url>
         <tag>HEAD</tag>
     </scm>
 
