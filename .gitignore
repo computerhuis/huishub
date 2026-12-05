@@ -6,6 +6,14 @@ Thumbs.db
 *.iml
 .idea/
 
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# OpenChamber
+/.openchamber/
+
 # Maven
 target/
 release.properties
@@ -17,9 +25,7 @@ tree.txt
 analyze.txt
 
 # Project
-.env
-.env.*
+/access/
 /config/
 *.tar
 *.log
-
