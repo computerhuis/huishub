@@ -12,5 +12,6 @@
     "editor.codeActionsOnSave": {
         "source.organizeImports": "explicit",
         "source.removeUnusedImports": "explicit"
-    }
+    },
+    "java.dependency.packagePresentation": "hierarchical"
 }

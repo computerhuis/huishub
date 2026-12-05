@@ -1,159 +1,165 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}" th:fragment="page(title)">
+
 <head>
-    <meta charset="utf-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <base th:href="@{/}">
 
-    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}"/>
-    <link rel="stylesheet" th:href="@{/css/bootstrap-icons.min.css}"/>
-    <link rel="stylesheet" th:href="@{/css/computerhuis.css}"/>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}" />
+    <link rel="stylesheet" th:href="@{/css/bootstrap-icons.min.css}" />
+    <link rel="stylesheet" th:href="@{/css/computerhuis.css}" />
 
     <title th:text="${title} + ' | Werkgroep Computerhuis Oost'"></title>
 
-    <link rel="apple-touch-icon" sizes="180x180" th:href="@{/icons/apple-touch-icon.png}"/>
-    <link rel="icon" type="image/png" sizes="32x32" th:href="@{/icons/favicon-32x32.png}"/>
-    <link rel="icon" type="image/png" sizes="16x16" th:href="@{/icons/favicon-16x16.png}"/>
+    <link rel="apple-touch-icon" sizes="180x180" th:href="@{/icons/apple-touch-icon.png}" />
+    <link rel="icon" type="image/png" sizes="32x32" th:href="@{/icons/favicon-32x32.png}" />
+    <link rel="icon" type="image/png" sizes="16x16" th:href="@{/icons/favicon-16x16.png}" />
 </head>
 
 <body class="d-flex flex-column min-vh-100">
 
-<header>
-    <nav class="navbar navbar-expand-lg bg-body-tertiary">
-        <div class="container">
-            <a class="navbar-brand" th:href="@{/}">
-                <img th:src="@{/images/logo-ct.png}" alt="Werkgroep Computerhuis Oost"/>
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+    <header>
+        <nav class="navbar navbar-expand-lg bg-body-tertiary">
+            <div class="container">
+                <a class="navbar-brand" th:href="@{/}">
+                    <img th:src="@{/images/logo-ct.png}" alt="Werkgroep Computerhuis Oost" />
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                     data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
                     aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <li class="nav-item">
-                        <a class="nav-link" th:href="@{/workshop}">Werkplaats</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" th:href="@{/counter}">Balie</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" th:href="@{/education}">Educatie</a>
-                    </li>
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" th:href="@{/workshop}">Werkplaats</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" th:href="@{/counter}">Balie</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" th:href="@{/education}">Educatie</a>
+                        </li>
 
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                           aria-expanded="false">
-                            In/Uit
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li>
-                                <a class="dropdown-item" th:href="@{/inuit/invoeren}">
-                                    Invoeren
-                                </a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item" th:href="@{/inuit/uitgave}">
-                                    Uitgave
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                In/Uit
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item" th:href="@{/inuit/invoeren}">
+                                        Invoeren
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" th:href="@{/inuit/uitgave}">
+                                        Uitgave
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
 
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button"
-                           data-bs-toggle="dropdown" aria-expanded="false">
-                            Data Set
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" th:href="@{/dataset/ticket/list}">Ticket Overzicht</a></li>
-                            <li><a class="dropdown-item" th:href="@{/dataset/ticket/crud}">Ticket Invoeren</a></li>
-                            <li>
-                                <hr class="dropdown-divider">
-                            </li>
-                            <li><a class="dropdown-item" th:href="@{/dataset/equipment/list}">Apparatuur Overzicht</a>
-                            </li>
-                            <li><a class="dropdown-item" th:href="@{/dataset/equipment/stock}">Apparatuur Voorraad</a>
-                            </li>
-                            <li><a class="dropdown-item" th:href="@{/dataset/equipment/crud}">Apparatuur Invoeren</a>
-                            </li>
-                            <li>
-                                <hr class="dropdown-divider">
-                            </li>
-                            <li><a class="dropdown-item" th:href="@{/dataset/person/list}">Personen Overzicht</a></li>
-                            <li><a class="dropdown-item" th:href="@{/dataset/person/crud}">Personen Invoeren</a></li>
-                            <li>
-                                <hr class="dropdown-divider">
-                            </li>
-                            <li>
-                                <a class="dropdown-item" th:href="@{/dataset/person/timesheet/list}">
-                                    Tijdregistratie
-                                </a>
-                            </li>
-                            <li>
-                                <hr class="dropdown-divider">
-                            </li>
-                            <li><a class="dropdown-item" th:href="@{/dataset/donor/list}">Donateurs Overzicht</a></li>
-                            <li><a class="dropdown-item" th:href="@{/dataset/donor/crud}">Donateurs Invoeren</a></li>
-                        </ul>
-                    </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                Data Set
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" th:href="@{/dataset/ticket}">Ticket Overzicht</a></li>
+                                <li><a class="dropdown-item" th:href="@{/dataset/ticket/crud}">Ticket Invoeren</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item" th:href="@{/dataset/equipment}">Apparatuur Overzicht</a>
+                                </li>
+                                <li><a class="dropdown-item" th:href="@{/dataset/equipment/stock}">Apparatuur
+                                        Voorraad</a>
+                                </li>
+                                <li><a class="dropdown-item" th:href="@{/dataset/equipment/crud}">Apparatuur
+                                        Invoeren</a>
+                                </li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item" th:href="@{/dataset/person}">Personen Overzicht</a></li>
+                                <li><a class="dropdown-item" th:href="@{/dataset/person/crud}">Personen Invoeren</a>
+                                </li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" th:href="@{/dataset/person/timesheet}">
+                                        Tijdregistratie
+                                    </a>
+                                </li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item" th:href="@{/dataset/donor}">Donateurs Overzicht</a></li>
+                                <li><a class="dropdown-item" th:href="@{/dataset/donor/crud}">Donateurs Invoeren</a>
+                                </li>
+                            </ul>
+                        </li>
 
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button"
-                           data-bs-toggle="dropdown" aria-expanded="false">
-                            Rapportage
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="#">Uitgiftbewijs</a></li>
-                        </ul>
-                    </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                Rapportage
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Uitgiftbewijs</a></li>
+                            </ul>
+                        </li>
 
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button"
-                           data-bs-toggle="dropdown" aria-expanded="false">
-                            Instellingen
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" th:href="@{/settings/postal}">Postcode</a></li>
-                            <li><a class="dropdown-item" th:href="@{/settings/volunteer/list}">Vrijwilligers</a></li>
-                        </ul>
-                    </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                Instellingen
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" th:href="@{/settings/postal}">Postcode</a></li>
+                                <li><a class="dropdown-item" th:href="@{/settings/volunteer}">Vrijwilligers</a></li>
+                            </ul>
+                        </li>
 
-                </ul>
-                <form th:action="@{/logout}" class="d-flex" role="logout" th:method="post">
-                    <button class="btn btn-outline-secondary" type="submit" th:text="#{algemeen.loguit}"></button>
-                </form>
+                    </ul>
+                    <form th:action="@{/logout}" class="d-flex" role="logout" th:method="post">
+                        <button class="btn btn-outline-secondary" type="submit" th:text="#{algemeen.loguit}"></button>
+                    </form>
+                </div>
             </div>
+        </nav>
+    </header>
+
+    <main class="container mt-2 mb-2 flex-grow-1">
+        <nav aria-label="breadcrumb">
+            <div th:replace="~{this :: breadcrumb}"></div>
+        </nav>
+
+        <div class="bg-light p-4">
+            <div th:replace="~{this :: content}"></div>
         </div>
-    </nav>
-</header>
+    </main>
 
-<main class="container mt-2 mb-2 flex-grow-1">
-    <nav aria-label="breadcrumb">
-        <div th:replace="~{this :: breadcrumb}"></div>
-    </nav>
+    <footer class="mt-auto container-fluid p-0 d-print-none">
+        <div class="container">
+            <ul>
+                <li>
+                    &nbsp;
+                </li>
+                <li class="end" th:utext="#{skeleton.footer}">
+                </li>
+            </ul>
+        </div>
+    </footer>
 
-    <div class="bg-light p-4">
-        <div th:replace="~{this :: content}"></div>
-    </div>
-</main>
-
-<footer class="mt-auto container-fluid p-0 d-print-none">
-    <div class="container">
-        <ul>
-            <li>
-                &nbsp;
-            </li>
-            <li class="end" th:utext="#{skeleton.footer}">
-            </li>
-        </ul>
-    </div>
-</footer>
-
-<script th:src="@{/javascript/jquery-4.0.0.slim.min.js}"></script>
-<script th:src="@{/javascript/bootstrap.bundle.min.js}"></script>
-<script th:src="@{/javascript/bootstrap-initialization.js}"></script>
-<div th:replace="~{this :: scripts}"></div>
+    <script th:src="@{/javascript/jquery-4.0.0.slim.min.js}"></script>
+    <script th:src="@{/javascript/bootstrap.bundle.min.js}"></script>
+    <script th:src="@{/javascript/bootstrap-initialization.js}"></script>
+    <div th:replace="~{this :: scripts}"></div>
 </body>
+
 </html>

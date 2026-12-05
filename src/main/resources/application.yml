@@ -1,7 +1,7 @@
 #  https://docs.spring.io/spring-boot/docs/current/reference/html/application-properties.html
 spring:
   application:
-    name: 'portaal'
+    name: 'huishub'
   jmx:
     enabled: false
   main:
@@ -65,7 +65,7 @@ logging:
     console: "%date [%highlight(%-5level)] [%thread] [%cyan(%logger:%line)] -%mdc{RID} %message%n"
   level:
     root: "WARN"
-    org:
-      codeberg:
+    com:
+      github:
         computerhuis:
-          portaal: "INFO"
+          huishub: "INFO"
