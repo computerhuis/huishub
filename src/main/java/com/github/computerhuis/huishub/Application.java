@@ -11,7 +11,7 @@ import java.util.Locale;
 public class Application {
 
     public static void main(final String... args) {
-        Locale.setDefault(new Locale("nl", "NL"));
+        Locale.setDefault(Locale.of("nl", "NL"));
         SpringApplication.run(Application.class, args);
     }
 }

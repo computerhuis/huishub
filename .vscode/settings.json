@@ -1,4 +1,5 @@
 {
+    "java.autobuild.enabled": true,
     "java.configuration.updateBuildConfiguration": "automatic",
     "java.compile.nullAnalysis.mode": "automatic",
     "java.debug.settings.onBuildFailureProceed": true,
@@ -6,5 +7,10 @@
         "**/.env": true,
         "**/.env.*": true
     },
-    "search.useIgnoreFiles": true
+    "search.useIgnoreFiles": true,
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+        "source.organizeImports": "explicit",
+        "source.removeUnusedImports": "explicit"
+    }
 }

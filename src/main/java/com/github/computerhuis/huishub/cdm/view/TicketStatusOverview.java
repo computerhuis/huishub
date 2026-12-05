@@ -1,23 +1,30 @@
 package com.github.computerhuis.huishub.cdm.view;
 
-import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
-import lombok.val;
-import com.github.computerhuis.huishub.cdm.enumeration.TicketStatusType;
-import com.github.computerhuis.huishub.cdm.model.TicketStatusPrimaryKey;
-import org.hibernate.annotations.Immutable;
+import static org.apache.commons.lang3.StringUtils.isNotBlank;
 
 import java.time.LocalDateTime;
 
-import static org.apache.commons.lang3.StringUtils.isNotBlank;
+import org.hibernate.annotations.Immutable;
+
+import com.github.computerhuis.huishub.cdm.enumeration.TicketStatusType;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.Id;
+import jakarta.persistence.IdClass;
+import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.val;
 
 @Setter
 @Getter
 @Entity
 @Immutable
 @Table(name = "ticket_status_overview")
-@IdClass(TicketStatusPrimaryKey.class)
+@IdClass(TicketStatusOverviewPrimaryKey.class)
 public class TicketStatusOverview {
 
     @Id
