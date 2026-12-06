@@ -1,15 +1,16 @@
 package com.github.computerhuis.huishub.cdm.repository;
 
-import org.springframework.data.jdbc.repository.query.Query;
-import org.springframework.data.repository.ListCrudRepository;
-import org.springframework.data.repository.query.Param;
+import java.time.LocalDateTime;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.repository.CrudRepository;
+import org.springframework.data.repository.PagingAndSortingRepository;
 
 import com.github.computerhuis.huishub.cdm.model.TicketLog;
 
-import java.util.List;
+public interface TicketLogRepository extends CrudRepository<TicketLog, LocalDateTime>,
+        PagingAndSortingRepository<TicketLog, LocalDateTime> {
 
-public interface TicketLogRepository extends ListCrudRepository<TicketLog, Long> {
-
-    @Query("SELECT t.* FROM ticket_log t WHERE ticket_id = :ticketId")
-    List<TicketLog> getTicketLogs(@Param("ticketId") long ticketId);
+    Page<TicketLog> findByTicketId(long ticketId, Pageable pageable);
 }

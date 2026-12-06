@@ -1,5 +1,8 @@
 package com.github.computerhuis.huishub.dataset.ticket.controller;
 
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -19,10 +22,13 @@ import lombok.val;
 record TicketController(
         EquipmentRepository equipmentRepository,
         TicketRepository ticketRepository,
-        TicketLogRepository ticketLogRepository) {
-    @GetMapping
-    public String tickets() {
+        TicketLogRepository y) {
 
+    @GetMapping
+        public String tickets(
+                @PageableDefault(size = 10, sort = "id", direction = Sort.Direction.DESC) final Pageable pageable,
+                final Model model) {
+            model.addAttribute("tickets", ticketRepository.findAll(pageable));
         return "dataset/ticket/list.html";
     }
 
@@ -36,7 +42,6 @@ record TicketController(
 
         val ticket = ticketOpt.get();
         model.addAttribute("ticket", ticket);
-        // model.addAttribute("logs", ticketLogRepository.getTicketLogs(ticket.id()));
 
         val equipment = equipmentRepository.findById(ticket.equipmentId());
         equipment.ifPresent(value -> model.addAttribute("equipment", value));
