@@ -1,5 +1,8 @@
 package com.github.computerhuis.huishub.workshop.controller;
 
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -10,12 +13,13 @@ import com.github.computerhuis.huishub.workshop.repository.TickerOverviewReposit
 @Controller
 @RequestMapping("/workshop")
 record WorkshopController(
-    TickerOverviewRepository tickerOverviewRepository
-) {
+        TickerOverviewRepository tickerOverviewRepository) {
 
     @GetMapping
-    public String get(final Model model) {
-        model.addAttribute("tickets", tickerOverviewRepository.getActiveTickets());
+    public String get(
+            @PageableDefault(size = 10, sort = "id", direction = Sort.Direction.DESC) final Pageable pageable,
+            final Model model) {
+        model.addAttribute("tickets", tickerOverviewRepository.getActiveTickets(pageable));
         return "workshop/list";
     }
 }
