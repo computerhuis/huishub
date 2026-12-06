@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" th:replace="~{skeleton :: page('Home')}">
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{skeleton :: page('Ticket')}">
 <body>
 
 <ol th:fragment="breadcrumb" class="breadcrumb">
-    <li class="breadcrumb-item active" aria-current="page"><i class="bi bi-house-fill"></i></li>
+    <li class="breadcrumb-item"><a th:href="@{/}"><i class="bi bi-house-fill"></i></a></li>
+    <li class="breadcrumb-item"><a th:href="@{/dataset/ticket}">Ticket</a></li>
+    <li class="breadcrumb-item active" aria-current="page" th:text="${ticket.id}"></li>
 </ol>
 
 <div th:remove="tag" th:fragment="content">
@@ -73,6 +75,7 @@
 
     <hr/>
 
+    <form id="ticketForm" method="post" th:action="@{/tickets/save}">
 
     <div class="row mb-3">
         <label class="col-md-2 col-form-label">Identificatie nummer:</label>
@@ -104,7 +107,7 @@
                     th:field="${ticket.ticketType}">
 
                 <option value="" disabled selected></option>
-                <option th:each="type : ${T(org.codeberg.computerhuis.portaal.cdm.enumeration.TicketType).values()}"
+                <option th:each="type : ${T(com.github.computerhuis.huishub.cdm.enumeration.TicketType).values()}"
                         th:value="${type}"
                         th:text="${type.label}">
                 </option>
@@ -142,12 +145,13 @@
         </label>
 
         <div class="col-md-10">
-            <input type="date"
+            <input type="datetime-local"
                    class="form-control"
                    th:field="${ticket.unregistered}">
         </div>
     </div>
 
+    </form>
 
     <hr>
 
@@ -166,35 +170,47 @@
                 </thead>
 
                 <tbody>
-                <tr th:each="entry : ${ticket.details}">
-                    <form method="post"
-                          th:action="@{/tickets/{id}/details/{key}(id=${ticket.id},key=${entry.key})}">
-
-                        <td th:text="${entry.key}"></td>
-
-                        <td>
+                <tr th:each="entry, rowStat : ${ticket.details}">
+                    <td th:text="${entry.key}"></td>
+                    <td>
+                        <form th:id="${'detailForm' + rowStat.index}"
+                              method="post"
+                              th:action="@{/tickets/{id}/details/{key}(id=${ticket.id},key=${entry.key})}">
                             <input type="text"
                                    class="form-control"
                                    name="value"
                                    th:value="${entry.value}">
-                        </td>
-
-                        <td class="text-nowrap">
-
-                            <button type="submit"
-                                    class="btn btn-primary btn-sm me-1">
-                                <i class="bi bi-check"></i>
-                            </button>
-
-                            <button type="submit"
-                                    class="btn btn-outline-danger btn-sm"
-                                    th:formaction="@{/tickets/{id}/details/{key}/delete(id=${ticket.id},key=${entry.key})}">
-                                <i class="bi bi-trash"></i>
-                            </button>
-
-                        </td>
-
-                    </form>
+                        </form>
+                    </td>
+                    <td class="text-nowrap">
+                        <button type="submit"
+                                th:attr="form=${'detailForm' + rowStat.index}"
+                                class="btn btn-primary btn-sm me-1">
+                            <i class="bi bi-check"></i>
+                        </button>
+                        <button type="submit"
+                                th:attr="form=${'detailForm' + rowStat.index}"
+                                class="btn btn-outline-danger btn-sm"
+                                th:formaction="@{/tickets/{id}/details/{key}/delete(id=${ticket.id},key=${entry.key})}">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <form id="newDetailForm" method="post"
+                              th:action="@{/tickets/{id}/details(id=${ticket.id})}"></form>
+                        <input type="text" class="form-control" name="key" form="newDetailForm" aria-label="Naam">
+                    </td>
+                    <td>
+                        <input type="text" class="form-control" name="value" form="newDetailForm" aria-label="Waarde">
+                    </td>
+                    <td>
+                        <button type="submit" class="btn btn-success btn-sm" form="newDetailForm"
+                                title="Nieuwe detail toevoegen" aria-label="Nieuwe detail toevoegen">
+                            <i class="bi bi-plus"></i>
+                        </button>
+                    </td>
                 </tr>
                 </tbody>
             </table>
@@ -313,7 +329,7 @@
 
         <div class="col-md-2 offset-md-2">
 
-            <a th:href="@{/tickets}"
+            <a th:href="@{/dataset/ticket}"
                class="btn btn-outline-secondary w-100">
                 Annuleren
             </a>
@@ -324,15 +340,11 @@
 
         <div class="col-md-2">
 
-            <form method="post"
-                  th:action="@{/tickets/save}">
-
-                <button type="submit"
-                        class="btn btn-primary w-100">
-                    Opslaan
-                </button>
-
-            </form>
+            <button type="submit"
+                    form="ticketForm"
+                    class="btn btn-primary w-100">
+                Opslaan
+            </button>
 
         </div>
 
