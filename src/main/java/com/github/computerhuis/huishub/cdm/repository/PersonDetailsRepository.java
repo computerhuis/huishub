@@ -4,6 +4,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -71,6 +72,39 @@ public class PersonDetailsRepository {
                 .param("id", id)
                 .query(PERSON_ROW_MAPPER)
                 .optional();
+    }
+
+    public Page<PersonDetails> search(final String firstName, final String lastName, final Pageable pageable) {
+        final List<String> predicates = new ArrayList<>();
+        final MapSqlParameterSource parameters = new MapSqlParameterSource()
+                .addValue("limit", pageable.getPageSize())
+                .addValue("offset", pageable.getOffset());
+        if (firstName != null && !firstName.isBlank()) {
+            predicates.add("LOWER(p.first_name) LIKE LOWER(:firstName)");
+            parameters.addValue("firstName", "%%%s%%".formatted(firstName.trim()));
+        }
+        if (lastName != null && !lastName.isBlank()) {
+            predicates.add("LOWER(p.last_name) LIKE LOWER(:lastName)");
+            parameters.addValue("lastName", "%%%s%%".formatted(lastName.trim()));
+        }
+
+        if (predicates.isEmpty()) {
+            return Page.empty(pageable);
+        }
+
+        final String whereClause = " WHERE (" + String.join(" OR ", predicates) + ")";
+        final List<PersonDetails> people = jdbcClient.sql(SELECT_COLUMNS + whereClause + """
+                        ORDER BY p.last_name, p.first_name
+                        LIMIT :limit OFFSET :offset
+                        """)
+                .paramSource(parameters)
+                .query(PERSON_ROW_MAPPER)
+                .list();
+        final long total = jdbcClient.sql("SELECT COUNT(*) FROM persons p" + whereClause)
+                .paramSource(parameters)
+                .query(Long.class)
+                .single();
+        return new PageImpl<>(people, pageable, total);
     }
 
     private static PersonDetails mapPerson(final ResultSet resultSet) throws SQLException {

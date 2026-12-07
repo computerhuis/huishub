@@ -14,4 +14,6 @@ public interface EquipmentRepository extends ListCrudRepository<Equipment, Long>
     Page<Equipment> findByStatus(EquipmentStatus status, Pageable pageable);
 
     Page<Equipment> findByDonorId(Long donorId, Pageable pageable);
+
+    boolean existsBySerialNumberAndDonorId(String serialNumber, Long donorId);
 }

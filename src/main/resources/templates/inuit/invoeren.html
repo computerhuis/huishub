@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{skeleton :: page('Invoeren')}">
+<body>
+
+<ol th:fragment="breadcrumb" class="breadcrumb">
+    <li class="breadcrumb-item"><a th:href="@{/}"><i class="bi bi-house-fill"></i></a></li>
+    <li class="breadcrumb-item">In/Uit</li>
+    <li class="breadcrumb-item active" aria-current="page">Invoeren</li>
+</ol>
+
+<div th:remove="tag" th:fragment="content">
+    <h1>Invoeren</h1>
+    <hr/>
+
+    <div class="alert alert-danger" role="alert" th:if="${uploadError}" th:text="${uploadError}"></div>
+
+    <section th:if="${step == null}">
+        <h2 class="h4">1. Kies bestandindeling en bestand</h2>
+        <form method="post" enctype="multipart/form-data" th:action="@{/inuit/invoeren/preview}">
+            <div class="row mb-3">
+                <label for="importType" class="col-md-3 col-form-label">Bestand indeling:</label>
+                <div class="col-md-9">
+                    <select id="importType" name="importType" class="form-select" required>
+                        <option value="">Kies type</option>
+                        <option th:each="type : ${importTypes}" th:value="${type}"
+                                th:selected="${type == importType}"
+                                th:text="${type.name() == 'DIGIDROMEN_LEERGELD' ? 'Digidromen - Stichting Leergeld' : 'Gezinnen - Stichting Leergeld'}">
+                        </option>
+                    </select>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <label for="file" class="col-md-3 col-form-label">Bestand:</label>
+                <div class="col-md-9">
+                    <input id="file" name="file" class="form-control" type="file" accept=".xlsx" required>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-9 offset-md-3">
+                    <button class="btn btn-primary" type="submit">Bestand inladen</button>
+                </div>
+            </div>
+        </form>
+    </section>
+
+    <section th:if="${step == 'preview'}">
+        <h2 class="h4">2. Te importeren serienummers</h2>
+        <p>Controleer de lijst en klik op Importeren om de serienummers toe te voegen.</p>
+        <ul class="mb-3">
+            <li th:each="serialNumber : ${serialNumbers}" th:text="${serialNumber}"></li>
+        </ul>
+        <form method="post" th:action="@{/inuit/invoeren/import}">
+            <input type="hidden" name="importType" th:value="${importType}">
+            <input th:each="serialNumber : ${serialNumbers}" type="hidden" name="serialNumbers"
+                   th:value="${serialNumber}">
+            <a class="btn btn-outline-secondary" th:href="@{/inuit/invoeren}">Annuleren</a>
+            <button class="btn btn-primary" type="submit">Importeren</button>
+        </form>
+    </section>
+
+    <section th:if="${step == 'result'}">
+        <h2 class="h4">Resultaat</h2>
+        <table class="table table-striped table-hover align-middle">
+            <thead>
+            <tr>
+                <th>Serienummer</th>
+                <th>Status</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="result : ${results}">
+                <td th:text="${result.key}"></td>
+                <td>
+                    <span class="text-success" th:if="${result.value == true}">
+                        <i class="bi bi-check-circle"></i> Toegevoegd
+                    </span>
+                    <span class="text-warning" th:if="${result.value == false}">
+                        <i class="bi bi-exclamation-triangle"></i> Bestaat al
+                    </span>
+                    <span class="text-danger" th:if="${result.value == null}">
+                        <i class="bi bi-x-circle"></i> Importeren mislukt
+                    </span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <a class="btn btn-primary" th:href="@{/inuit/invoeren}">Nieuwe import</a>
+    </section>
+</div>
+
+<div th:remove="tag" th:fragment="scripts"></div>
+
+</body>
+</html>

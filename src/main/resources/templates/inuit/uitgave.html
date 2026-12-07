@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{skeleton :: page('Uitgave')}">
+<body>
+
+<ol th:fragment="breadcrumb" class="breadcrumb">
+    <li class="breadcrumb-item"><a th:href="@{/}"><i class="bi bi-house-fill"></i></a></li>
+    <li class="breadcrumb-item">In/Uit</li>
+    <li class="breadcrumb-item active" aria-current="page">Uitgave</li>
+</ol>
+
+<div th:remove="tag" th:fragment="content">
+    <h1>Uitgave</h1>
+    <hr/>
+
+    <div class="alert alert-success" role="alert" th:if="${success}" th:text="${success}"></div>
+    <div class="alert alert-warning" role="alert" th:if="${warning}" th:text="${warning}"></div>
+
+    <section class="mb-4">
+        <h2 class="h4">1. Kies een klant</h2>
+        <form method="get" th:action="@{/inuit/uitgave}" class="row g-3 align-items-end mb-3">
+            <div class="col-md-4">
+                <label for="voornaam" class="form-label">Voornaam</label>
+                <input id="voornaam" name="voornaam" class="form-control" th:value="${voornaam}">
+            </div>
+            <div class="col-md-4">
+                <label for="achternaam" class="form-label">Achternaam</label>
+                <input id="achternaam" name="achternaam" class="form-control" th:value="${achternaam}">
+            </div>
+            <div class="col-md-4">
+                <button class="btn btn-primary" type="submit">
+                    <i class="bi bi-search"></i> Zoeken
+                </button>
+            </div>
+        </form>
+
+        <div class="alert alert-info" role="alert"
+             th:if="${(voornaam == null or #strings.isEmpty(voornaam.trim())) and (achternaam == null or #strings.isEmpty(achternaam.trim()))}">
+            Vul een voor- of achternaam in om klanten te zoeken.
+        </div>
+
+        <div class="table-responsive" th:if="${results != null}">
+            <table class="table table-striped table-hover align-middle">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Voornaam</th>
+                    <th>Tussenvoegsels</th>
+                    <th>Achternaam</th>
+                    <th>Woonplaats</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="person : ${results.content}">
+                    <td th:text="${person.id}"></td>
+                    <td th:text="${person.firstName}"></td>
+                    <td th:text="${person.infix}"></td>
+                    <td th:text="${person.lastName}"></td>
+                    <td th:text="${person.city}"></td>
+                    <td>
+                        <form method="get" th:action="@{/inuit/uitgave}">
+                            <input type="hidden" name="voornaam" th:value="${voornaam}">
+                            <input type="hidden" name="achternaam" th:value="${achternaam}">
+                            <input type="hidden" name="personId" th:value="${person.id}">
+                            <input type="hidden" name="equipmentId" th:value="${selectedEquipmentId}">
+                            <button class="btn btn-outline-primary btn-sm" type="submit" title="Deze klant kiezen">
+                                <i class="bi bi-arrow-right"></i> Kiezen
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${results.empty}">
+                    <td colspan="6" class="text-center">Geen klanten gevonden.</td>
+                </tr>
+                </tbody>
+            </table>
+            <nav aria-label="Paginering klanten" th:if="${results.totalPages > 1}">
+                <ul class="pagination">
+                    <li class="page-item" th:classappend="${results.first} ? 'disabled'">
+                        <a class="page-link"
+                           th:href="@{/inuit/uitgave(voornaam=${voornaam}, achternaam=${achternaam}, personId=${selectedPersonId}, equipmentId=${selectedEquipmentId}, page=${results.number - 1})}">Vorige</a>
+                    </li>
+                    <li class="page-item active"><span class="page-link" th:text="${results.number + 1}"></span></li>
+                    <li class="page-item" th:classappend="${results.last} ? 'disabled'">
+                        <a class="page-link"
+                           th:href="@{/inuit/uitgave(voornaam=${voornaam}, achternaam=${achternaam}, personId=${selectedPersonId}, equipmentId=${selectedEquipmentId}, page=${results.number + 1})}">Volgende</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="row mb-3" th:if="${selectedPerson != null}">
+            <div class="col-md-3 fw-semibold">Gekozen klant</div>
+            <div class="col-md-9">
+                <a th:href="@{/dataset/person/{id}(id=${selectedPerson.id})}"
+                   th:text="${selectedPerson.fullname()}"></a>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="h4">2. Kies het apparaat</h2>
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Categorie</th>
+                    <th>Fabrikant</th>
+                    <th>Model</th>
+                    <th>Serienummer</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="equipment : ${stock.content}">
+                    <td th:text="${equipment.id}"></td>
+                    <td th:text="${equipment.category?.label}"></td>
+                    <td th:text="${equipment.manufacturer}"></td>
+                    <td th:text="${equipment.model}"></td>
+                    <td th:text="${equipment.serialNumber}"></td>
+                    <td>
+                        <form method="get" th:action="@{/inuit/uitgave}">
+                            <input type="hidden" name="voornaam" th:value="${voornaam}">
+                            <input type="hidden" name="achternaam" th:value="${achternaam}">
+                            <input type="hidden" name="personId" th:value="${selectedPersonId}">
+                            <input type="hidden" name="equipmentId" th:value="${equipment.id}">
+                            <button class="btn btn-outline-primary btn-sm" type="submit" title="Dit apparaat kiezen">
+                                <i class="bi bi-arrow-right"></i> Kiezen
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${stock.empty}">
+                    <td colspan="6" class="text-center">Geen apparatuur geschikt voor uitgave.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <nav aria-label="Paginering voorraad" th:if="${stock.totalPages > 1}">
+            <ul class="pagination">
+                <li class="page-item" th:classappend="${stock.first} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/inuit/uitgave(voornaam=${voornaam}, achternaam=${achternaam}, personId=${selectedPersonId}, equipmentId=${selectedEquipmentId}, page=${stock.number - 1})}">Vorige</a>
+                </li>
+                <li class="page-item active"><span class="page-link" th:text="${stock.number + 1}"></span></li>
+                <li class="page-item" th:classappend="${stock.last} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/inuit/uitgave(voornaam=${voornaam}, achternaam=${achternaam}, personId=${selectedPersonId}, equipmentId=${selectedEquipmentId}, page=${stock.number + 1})}">Volgende</a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="row mb-3" th:if="${selectedEquipment != null}">
+            <div class="col-md-3 fw-semibold">Gekozen apparaat</div>
+            <div class="col-md-9"
+                 th:text="|${selectedEquipment.id} - ${selectedEquipment.category?.label} ${selectedEquipment.manufacturer} ${selectedEquipment.model}|"></div>
+        </div>
+    </section>
+
+    <form method="post" th:action="@{/inuit/uitgave}" class="d-flex justify-content-end mt-4">
+        <input type="hidden" name="personId" th:value="${selectedPersonId}">
+        <input type="hidden" name="equipmentId" th:value="${selectedEquipmentId}">
+        <button class="btn btn-primary" type="submit">
+            <i class="bi bi-check-lg"></i> Uitgeven
+        </button>
+    </form>
+</div>
+
+<div th:remove="tag" th:fragment="scripts"></div>
+
+</body>
+</html>
