@@ -15,18 +15,22 @@
 
     <form method="post" th:action="@{/dataset/equipment/save}" th:object="${equipment}">
         <input type="hidden" th:field="*{id}">
+        <input type="hidden" th:field="*{ownerId}">
 
         <div class="row mb-3">
             <label for="donorId" class="col-md-2 col-form-label">Donateur:</label>
             <div class="col-md-10">
-                <input id="donorId" class="form-control" type="number" th:field="*{donorId}">
+                <select id="donorId" class="form-select" th:field="*{donorId}">
+                    <option value="">Geen donateur</option>
+                    <option th:each="donor : ${donors}" th:value="${donor.id}" th:text="${donor.name}"></option>
+                </select>
             </div>
         </div>
 
-        <div class="row mb-3">
-            <label for="ownerId" class="col-md-2 col-form-label">Eigenaar:</label>
+        <div class="row mb-3" th:if="${owner != null}">
+            <label class="col-md-2 col-form-label">Eigenaar:</label>
             <div class="col-md-10">
-                <input id="ownerId" class="form-control" type="number" th:field="*{ownerId}">
+                <a th:href="@{/dataset/person/crud(id=${owner.id})}" th:text="${owner.fullname}"></a>
             </div>
         </div>
 
@@ -97,6 +101,21 @@
                         <td>
                             <input class="form-control" type="text"
                                    th:name="|specification[${entry.key}]|" th:value="${entry.value}">
+                        </td>
+                        <td>
+                            <button class="btn btn-outline-danger btn-sm" type="submit"
+                                    name="deleteSpecification" th:value="${entry.key}"
+                                    aria-label="Detail verwijderen">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="3">
+                            <button class="btn btn-outline-primary btn-sm" type="submit"
+                                    name="addSpecification" value="true">
+                                <i class="bi bi-plus"></i> Nieuwe detail toevoegen
+                            </button>
                         </td>
                     </tr>
                     </tbody>

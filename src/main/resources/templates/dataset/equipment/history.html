@@ -52,18 +52,22 @@
             <th>Ticket</th>
             <th>Geopend</th>
             <th>Type</th>
+            <th>Status</th>
+            <th>Behandelaar</th>
             <th>Onderwerp</th>
         </tr>
         </thead>
         <tbody>
-        <tr th:each="ticket : ${history.content}">
-            <td><a th:href="@{'/dataset/ticket/' + ${ticket.id}}" th:text="${ticket.id}"></a></td>
-            <td th:text="${ticket.registered != null ? #temporals.format(ticket.registered, 'dd-MM-yyyy') : ''}"></td>
-            <td th:text="${ticket.ticketType?.label}"></td>
-            <td th:text="${ticket.subject}"></td>
+        <tr th:each="item : ${history.content}">
+            <td><a th:href="@{'/dataset/ticket/' + ${item.ticketId}}" th:text="${item.ticketId}"></a></td>
+            <td th:text="${item.registered != null ? #temporals.format(item.registered, 'dd-MM-yyyy') : ''}"></td>
+            <td th:text="${item.ticketType?.label}"></td>
+            <td th:text="${item.status?.label}"></td>
+            <td th:text="${item.fullname}"></td>
+            <td th:text="${item.subject}"></td>
         </tr>
         <tr th:if="${history.empty}">
-            <td colspan="4" class="text-center">Geen tickets gevonden.</td>
+            <td colspan="6" class="text-center">Geen tickets gevonden.</td>
         </tr>
         </tbody>
     </table>
