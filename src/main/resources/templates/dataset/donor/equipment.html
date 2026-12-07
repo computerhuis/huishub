@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{skeleton :: page('Donateurapparatuur')}">
+<body>
+
+<ol th:fragment="breadcrumb" class="breadcrumb">
+    <li class="breadcrumb-item"><a th:href="@{/}"><i class="bi bi-house-fill"></i></a></li>
+    <li class="breadcrumb-item"><a th:href="@{/dataset/donor}">Donateurs</a></li>
+    <li class="breadcrumb-item">
+        <a th:href="@{'/dataset/donor/' + ${donor.id}}" th:text="${donor.id}"></a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page">Apparatuur</li>
+</ol>
+
+<div th:remove="tag" th:fragment="content">
+    <h1 th:text="${donor.name}"></h1>
+    <hr/>
+
+    <nav class="mb-2" th:if="${equipment.totalPages > 1}">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <span th:text="${equipment.number * equipment.size + 1}"></span>
+                -
+                <span th:text="${equipment.number * equipment.size + equipment.numberOfElements}"></span>
+                van
+                <span th:text="${equipment.totalElements}"></span>
+            </div>
+            <ul class="pagination mb-0">
+                <li class="page-item" th:classappend="${equipment.first} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/dataset/donor/equipment/{id}(id=${donor.id},page=0,size=${equipment.size})}">Eerste</a>
+                </li>
+                <li class="page-item" th:classappend="${equipment.first} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/dataset/donor/equipment/{id}(id=${donor.id},page=${equipment.number - 1},size=${equipment.size})}">Vorige</a>
+                </li>
+                <li class="page-item active"><span class="page-link" th:text="${equipment.number + 1}"></span></li>
+                <li class="page-item" th:classappend="${equipment.last} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/dataset/donor/equipment/{id}(id=${donor.id},page=${equipment.number + 1},size=${equipment.size})}">Volgende</a>
+                </li>
+                <li class="page-item" th:classappend="${equipment.last} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/dataset/donor/equipment/{id}(id=${donor.id},page=${equipment.totalPages - 1},size=${equipment.size})}">Laatste</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <table class="table table-striped table-hover align-middle">
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>Categorie</th>
+            <th>Fabrikant</th>
+            <th>Model</th>
+            <th>Inschrijfdatum</th>
+            <th>Uitgeschreven datum</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${equipment.content}">
+            <td><a th:href="@{'/dataset/equipment/' + ${item.id}}" th:text="${item.id}"></a></td>
+            <td th:text="${item.category?.label}"></td>
+            <td th:text="${item.manufacturer}"></td>
+            <td th:text="${item.model}"></td>
+            <td th:text="${item.registered != null ? #temporals.format(item.registered, 'dd-MM-yyyy') : ''}"></td>
+            <td th:text="${item.unregistered != null ? #temporals.format(item.unregistered, 'dd-MM-yyyy') : ''}"></td>
+        </tr>
+        <tr th:if="${equipment.empty}">
+            <td colspan="6" class="text-center">Geen apparatuur gevonden.</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <a class="btn btn-outline-secondary" th:href="@{'/dataset/donor/' + ${donor.id}}">Terug naar donateur</a>
+</div>
+
+<div th:remove="tag" th:fragment="scripts"></div>
+
+</body>
+</html>

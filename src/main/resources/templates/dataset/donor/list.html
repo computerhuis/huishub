@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{skeleton :: page('Donateurs')}">
+<body>
+
+<ol th:fragment="breadcrumb" class="breadcrumb">
+    <li class="breadcrumb-item"><a th:href="@{/}"><i class="bi bi-house-fill"></i></a></li>
+    <li class="breadcrumb-item active" aria-current="page">Donateurs</li>
+</ol>
+
+<div th:remove="tag" th:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Donateurs</h1>
+        <a class="btn btn-success" th:href="@{/dataset/donor/crud}">Donateur toevoegen</a>
+    </div>
+
+    <nav class="mb-2" th:if="${donors.totalPages > 1}">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <span th:text="${donors.number * donors.size + 1}"></span>
+                -
+                <span th:text="${donors.number * donors.size + donors.numberOfElements}"></span>
+                van
+                <span th:text="${donors.totalElements}"></span>
+            </div>
+            <ul class="pagination mb-0">
+                <li class="page-item" th:classappend="${donors.first} ? 'disabled'">
+                    <a class="page-link" th:href="@{/dataset/donor(page=0,size=${donors.size})}">Eerste</a>
+                </li>
+                <li class="page-item" th:classappend="${donors.first} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/dataset/donor(page=${donors.number - 1},size=${donors.size})}">Vorige</a>
+                </li>
+                <li class="page-item active"><span class="page-link" th:text="${donors.number + 1}"></span></li>
+                <li class="page-item" th:classappend="${donors.last} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/dataset/donor(page=${donors.number + 1},size=${donors.size})}">Volgende</a>
+                </li>
+                <li class="page-item" th:classappend="${donors.last} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/dataset/donor(page=${donors.totalPages - 1},size=${donors.size})}">Laatste</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <table class="table table-striped table-hover align-middle">
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>Naam</th>
+            <th>Rapportage</th>
+            <th>Inschrijfdatum</th>
+            <th>Uitgeschreven datum</th>
+            <th>Apparatuur</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="donor : ${donors.content}">
+            <td><a th:href="@{'/dataset/donor/' + ${donor.id}}" th:text="${donor.id}"></a></td>
+            <td th:text="${donor.name}"></td>
+            <td><input class="form-check-input" type="checkbox" disabled th:checked="${donor.reporting}"></td>
+            <td th:text="${donor.registered != null ? #temporals.format(donor.registered, 'dd-MM-yyyy') : ''}"></td>
+            <td th:text="${donor.unregistered != null ? #temporals.format(donor.unregistered, 'dd-MM-yyyy') : ''}"></td>
+            <td>
+                <a class="btn btn-outline-primary btn-sm"
+                   th:href="@{/dataset/donor/equipment/{id}(id=${donor.id})}"
+                   aria-label="Apparatuurlijst">
+                    <i class="bi bi-pc-display"></i>
+                </a>
+            </td>
+        </tr>
+        <tr th:if="${donors.empty}">
+            <td colspan="6" class="text-center">Geen donateurs gevonden.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div th:remove="tag" th:fragment="scripts"></div>
+
+</body>
+</html>

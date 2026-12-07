@@ -24,17 +24,9 @@ import lombok.val;
 
 @Controller
 @RequestMapping("/dataset/equipment")
-public class EquipmentController {
-
-    private final EquipmentRepository equipmentRepository;
-    private final TicketRepository ticketRepository;
-
-    public EquipmentController(
-            EquipmentRepository equipmentRepository,
-            TicketRepository ticketRepository) {
-        this.equipmentRepository = equipmentRepository;
-        this.ticketRepository = ticketRepository;
-    }
+record EquipmentController(
+        EquipmentRepository equipmentRepository,
+        TicketRepository ticketRepository) {
 
     @GetMapping
     public String list(
