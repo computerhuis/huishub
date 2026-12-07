@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{skeleton :: page('Apparatuur')}">
+<body>
+
+<ol th:fragment="breadcrumb" class="breadcrumb">
+    <li class="breadcrumb-item"><a th:href="@{/}"><i class="bi bi-house-fill"></i></a></li>
+    <li class="breadcrumb-item"><a th:href="@{/dataset/equipment}">Apparatuur</a></li>
+    <li class="breadcrumb-item active" aria-current="page"
+        th:text="${equipment.id != null ? equipment.id : 'Nieuw'}"></li>
+</ol>
+
+<div th:remove="tag" th:fragment="content">
+    <h1>Details van het apparaat</h1>
+    <hr/>
+
+    <form method="post" th:action="@{/dataset/equipment/save}" th:object="${equipment}">
+        <input type="hidden" th:field="*{id}">
+
+        <div class="row mb-3">
+            <label for="donorId" class="col-md-2 col-form-label">Donateur:</label>
+            <div class="col-md-10">
+                <input id="donorId" class="form-control" type="number" th:field="*{donorId}">
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label for="ownerId" class="col-md-2 col-form-label">Eigenaar:</label>
+            <div class="col-md-10">
+                <input id="ownerId" class="form-control" type="number" th:field="*{ownerId}">
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label for="registered" class="col-md-2 col-form-label">Inschrijf datum:</label>
+            <div class="col-md-10">
+                <input id="registered" class="form-control" disabled
+                       th:value="${equipment.registered != null ? #temporals.format(equipment.registered, 'yyyy-MM-dd HH:mm') : ''}">
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label for="category" class="col-md-2 col-form-label">Categorie:</label>
+            <div class="col-md-10">
+                <select id="category" class="form-select" th:field="*{category}">
+                    <option value="">Selecteer een categorie</option>
+                    <option th:each="category : ${equipmentCategories}" th:value="${category}"
+                            th:text="${category.label}"></option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label for="status" class="col-md-2 col-form-label">Status:</label>
+            <div class="col-md-10">
+                <select id="status" class="form-select" th:field="*{status}">
+                    <option value="">Selecteer een status</option>
+                    <option th:each="status : ${equipmentStatuses}" th:value="${status}"
+                            th:text="${status.label}"></option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label for="manufacturer" class="col-md-2 col-form-label">Fabrikant:</label>
+            <div class="col-md-10">
+                <input id="manufacturer" class="form-control" th:field="*{manufacturer}">
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label for="model" class="col-md-2 col-form-label">Model:</label>
+            <div class="col-md-10">
+                <input id="model" class="form-control" th:field="*{model}">
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label for="serialNumber" class="col-md-2 col-form-label">Serienummer:</label>
+            <div class="col-md-10">
+                <input id="serialNumber" class="form-control" th:field="*{serialNumber}">
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label class="col-md-2 col-form-label">Details:</label>
+            <div class="col-md-10">
+                <table class="table table-striped table-bordered align-middle">
+                    <thead>
+                    <tr>
+                        <th>Naam</th>
+                        <th>Waarde</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="entry : ${equipment.specification}">
+                        <td th:text="${entry.key}"></td>
+                        <td>
+                            <input class="form-control" type="text"
+                                   th:name="|specification[${entry.key}]|" th:value="${entry.value}">
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <label for="unregistered" class="col-md-2 col-form-label">Uitgeschreven datum:</label>
+            <div class="col-md-10">
+                <input id="unregistered" class="form-control" type="datetime-local" th:field="*{unregistered}">
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-md-2">
+                <a class="btn btn-outline-secondary w-100" th:href="@{/dataset/equipment}">Annuleren</a>
+            </div>
+            <div class="col-md-2" th:if="${equipment.id != null}">
+                <a class="btn btn-outline-warning w-100"
+                   th:href="@{/dataset/equipment/history/{id}(id=${equipment.id})}">Geschiedenis</a>
+            </div>
+            <div class="col-md-2 ms-auto">
+                <button type="submit" class="btn btn-primary w-100">Opslaan</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div th:remove="tag" th:fragment="scripts"></div>
+
+</body>
+</html>

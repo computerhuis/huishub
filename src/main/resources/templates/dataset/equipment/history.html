@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{skeleton :: page('Apparaatgeschiedenis')}">
+<body>
+
+<ol th:fragment="breadcrumb" class="breadcrumb">
+    <li class="breadcrumb-item"><a th:href="@{/}"><i class="bi bi-house-fill"></i></a></li>
+    <li class="breadcrumb-item"><a th:href="@{/dataset/equipment}">Apparatuur</a></li>
+    <li class="breadcrumb-item">
+        <a th:href="@{'/dataset/equipment/' + ${equipment.id}}" th:text="${equipment.id}"></a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page">Geschiedenis</li>
+</ol>
+
+<div th:remove="tag" th:fragment="content">
+    <h1>Geschiedenis van apparaat <span th:text="${equipment.id}"></span></h1>
+    <hr/>
+
+    <nav class="mb-2" th:if="${history.totalPages > 1}">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <span th:text="${history.number * history.size + 1}"></span>
+                -
+                <span th:text="${history.number * history.size + history.numberOfElements}"></span>
+                van
+                <span th:text="${history.totalElements}"></span>
+            </div>
+            <ul class="pagination mb-0">
+                <li class="page-item" th:classappend="${history.first} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/dataset/equipment/history/{id}(id=${equipment.id},page=0,size=${history.size})}">Eerste</a>
+                </li>
+                <li class="page-item" th:classappend="${history.first} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/dataset/equipment/history/{id}(id=${equipment.id},page=${history.number - 1},size=${history.size})}">Vorige</a>
+                </li>
+                <li class="page-item active"><span class="page-link" th:text="${history.number + 1}"></span></li>
+                <li class="page-item" th:classappend="${history.last} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/dataset/equipment/history/{id}(id=${equipment.id},page=${history.number + 1},size=${history.size})}">Volgende</a>
+                </li>
+                <li class="page-item" th:classappend="${history.last} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/dataset/equipment/history/{id}(id=${equipment.id},page=${history.totalPages - 1},size=${history.size})}">Laatste</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <table class="table table-striped table-hover align-middle">
+        <thead>
+        <tr>
+            <th>Ticket</th>
+            <th>Geopend</th>
+            <th>Type</th>
+            <th>Onderwerp</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="ticket : ${history.content}">
+            <td><a th:href="@{'/dataset/ticket/' + ${ticket.id}}" th:text="${ticket.id}"></a></td>
+            <td th:text="${ticket.registered != null ? #temporals.format(ticket.registered, 'dd-MM-yyyy') : ''}"></td>
+            <td th:text="${ticket.ticketType?.label}"></td>
+            <td th:text="${ticket.subject}"></td>
+        </tr>
+        <tr th:if="${history.empty}">
+            <td colspan="4" class="text-center">Geen tickets gevonden.</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <a class="btn btn-outline-secondary" th:href="@{'/dataset/equipment/' + ${equipment.id}}">Terug naar apparaat</a>
+</div>
+
+<div th:remove="tag" th:fragment="scripts"></div>
+
+</body>
+</html>
