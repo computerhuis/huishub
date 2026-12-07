@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{skeleton :: page('Persoon')}">
+<body>
+
+<ol th:fragment="breadcrumb" class="breadcrumb">
+    <li class="breadcrumb-item"><a th:href="@{/}"><i class="bi bi-house-fill"></i></a></li>
+    <li class="breadcrumb-item"><a th:href="@{/dataset/person}">Personen</a></li>
+    <li class="breadcrumb-item active" aria-current="page"
+        th:text="${person.id != null ? person.id : 'Nieuw'}"></li>
+</ol>
+
+<div th:remove="tag" th:fragment="content">
+    <h1>Persoongegevens</h1>
+    <hr/>
+
+    <form method="post" th:action="@{/dataset/person/save}" th:object="${person}">
+        <input type="hidden" th:field="*{id}">
+
+        <div class="row mb-3">
+            <label for="id" class="col-md-2 col-form-label">Identificatie nummer:</label>
+            <div class="col-md-10">
+                <input id="id" class="form-control" disabled th:value="*{id}">
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="registered" class="col-md-2 col-form-label">Inschrijf datum:</label>
+            <div class="col-md-10">
+                <input id="registered" class="form-control" disabled
+                       th:value="${registered != null ? #temporals.format(registered, 'dd-MM-yyyy') : ''}">
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="initials" class="col-md-2 col-form-label">Voorletters:</label>
+            <div class="col-md-10"><input id="initials" class="form-control" th:field="*{initials}"></div>
+        </div>
+        <div class="row mb-3">
+            <label for="firstName" class="col-md-2 col-form-label">Voornaam:</label>
+            <div class="col-md-10">
+                <input id="firstName" class="form-control" th:field="*{firstName}" required
+                       th:classappend="${#fields.hasErrors('firstName')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></div>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="infix" class="col-md-2 col-form-label">Tussenvoegsels:</label>
+            <div class="col-md-10"><input id="infix" class="form-control" th:field="*{infix}"></div>
+        </div>
+        <div class="row mb-3">
+            <label for="lastName" class="col-md-2 col-form-label">Achternaam:</label>
+            <div class="col-md-10">
+                <input id="lastName" class="form-control" th:field="*{lastName}" required
+                       th:classappend="${#fields.hasErrors('lastName')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></div>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="dateOfBirth" class="col-md-2 col-form-label">Geboortedatum:</label>
+            <div class="col-md-10"><input id="dateOfBirth" class="form-control" type="date" th:field="*{dateOfBirth}"></div>
+        </div>
+        <div class="row mb-3">
+            <label for="unregistered" class="col-md-2 col-form-label">Uitgeschreven datum:</label>
+            <div class="col-md-10">
+                <input id="unregistered" class="form-control" type="datetime-local" th:field="*{unregistered}">
+            </div>
+        </div>
+
+        <hr/>
+        <div class="row mb-3">
+            <label for="telephone" class="col-md-2 col-form-label">Telefoon:</label>
+            <div class="col-md-10"><input id="telephone" class="form-control" type="tel" th:field="*{telephone}"></div>
+        </div>
+        <div class="row mb-3">
+            <label for="mobile" class="col-md-2 col-form-label">Mobiel:</label>
+            <div class="col-md-10"><input id="mobile" class="form-control" type="tel" th:field="*{mobile}"></div>
+        </div>
+        <div class="row mb-3">
+            <label for="email" class="col-md-2 col-form-label">E-mail:</label>
+            <div class="col-md-10"><input id="email" class="form-control" type="email" th:field="*{email}"></div>
+        </div>
+
+        <hr/>
+        <div class="row mb-3">
+            <label for="street" class="col-md-2 col-form-label">Straat:</label>
+            <div class="col-md-10"><input id="street" class="form-control" th:field="*{street}"></div>
+        </div>
+        <div class="row mb-3">
+            <label for="houseNumber" class="col-md-2 col-form-label">Huisnummer:</label>
+            <div class="col-md-10"><input id="houseNumber" class="form-control" type="number" th:field="*{houseNumber}"></div>
+        </div>
+        <div class="row mb-3">
+            <label for="houseNumberAddition" class="col-md-2 col-form-label">Huisnummer toevoeging:</label>
+            <div class="col-md-10">
+                <input id="houseNumberAddition" class="form-control" th:field="*{houseNumberAddition}">
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="postalCode" class="col-md-2 col-form-label">Postcode:</label>
+            <div class="col-md-10"><input id="postalCode" class="form-control" th:field="*{postalCode}"></div>
+        </div>
+        <div class="row mb-3">
+            <label for="city" class="col-md-2 col-form-label">Woonplaats:</label>
+            <div class="col-md-10"><input id="city" class="form-control" th:field="*{city}"></div>
+        </div>
+
+        <hr/>
+        <div class="row mb-3">
+            <label for="comments" class="col-md-2 col-form-label">Opmerking:</label>
+            <div class="col-md-10"><textarea id="comments" class="form-control" rows="5" th:field="*{comments}"></textarea></div>
+        </div>
+        <div class="row mb-3">
+            <label class="col-md-2 col-form-label">Vrijwilliger:</label>
+            <div class="col-md-10"><input class="form-check-input" type="checkbox" th:checked="*{volunteer}" disabled></div>
+        </div>
+        <div class="row mb-3">
+            <label class="col-md-2 col-form-label">Admin:</label>
+            <div class="col-md-10"><input class="form-check-input" type="checkbox" th:checked="*{admin}" disabled></div>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-md-2"><a class="btn btn-outline-secondary w-100" th:href="@{/dataset/person}">Annuleren</a></div>
+            <div class="col-md-2 ms-auto"><button type="submit" class="btn btn-primary w-100">Opslaan</button></div>
+        </div>
+    </form>
+</div>
+
+<div th:remove="tag" th:fragment="scripts"></div>
+
+</body>
+</html>

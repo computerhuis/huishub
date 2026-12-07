@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{skeleton :: page('Personen')}">
+<body>
+
+<ol th:fragment="breadcrumb" class="breadcrumb">
+    <li class="breadcrumb-item"><a th:href="@{/}"><i class="bi bi-house-fill"></i></a></li>
+    <li class="breadcrumb-item active" aria-current="page">Personen</li>
+</ol>
+
+<div th:remove="tag" th:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="mb-0">Personen</h1>
+        <a class="btn btn-primary" th:href="@{/dataset/person/crud}">Persoon toevoegen</a>
+    </div>
+
+    <nav class="mb-2" th:if="${persons.totalPages > 1}">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <span th:text="${persons.number * persons.size + 1}"></span>
+                -
+                <span th:text="${persons.number * persons.size + persons.numberOfElements}"></span>
+                van
+                <span th:text="${persons.totalElements}"></span>
+            </div>
+            <ul class="pagination mb-0">
+                <li class="page-item" th:classappend="${persons.first} ? 'disabled'">
+                    <a class="page-link" th:href="@{/dataset/person(page=0, size=${persons.size})}">Eerste</a>
+                </li>
+                <li class="page-item" th:classappend="${persons.first} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/dataset/person(page=${persons.number - 1}, size=${persons.size})}">Vorige</a>
+                </li>
+                <li class="page-item active"><span class="page-link" th:text="${persons.number + 1}"></span></li>
+                <li class="page-item" th:classappend="${persons.last} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/dataset/person(page=${persons.number + 1}, size=${persons.size})}">Volgende</a>
+                </li>
+                <li class="page-item" th:classappend="${persons.last} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/dataset/person(page=${persons.totalPages - 1}, size=${persons.size})}">Laatste</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <table class="table table-striped table-hover align-middle">
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>Voorletters</th>
+            <th>Tussenvoegsels</th>
+            <th>Achternaam</th>
+            <th>E-mail</th>
+            <th>Inschrijf datum</th>
+            <th>Uitgeschreven datum</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="person : ${persons.content}">
+            <td><a th:href="@{/dataset/person/{id}(id=${person.id})}" th:text="${person.id}"></a></td>
+            <td th:text="${person.initials}"></td>
+            <td th:text="${person.infix}"></td>
+            <td th:text="${person.lastName}"></td>
+            <td><a th:if="${person.email != null}" th:href="|mailto:${person.email}|" th:text="${person.email}"></a></td>
+            <td th:text="${person.registered != null ? #temporals.format(person.registered, 'dd-MM-yyyy') : ''}"></td>
+            <td th:text="${person.unregistered != null ? #temporals.format(person.unregistered, 'dd-MM-yyyy') : ''}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div th:remove="tag" th:fragment="scripts"></div>
+
+</body>
+</html>
